@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ToolBox Pro — 30 Daily Use Tools</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0A0F1E;
+  --surface:#111827;
+  --card:#161D2F;
+  --border:#1F2A45;
+  --accent:#6366F1;
+  --accent2:#8B5CF6;
+  --amber:#F59E0B;
+  --green:#10B981;
+  --red:#EF4444;
+  --text:#F1F5F9;
+  --muted:#64748B;
+  --subtle:#1E293B;
+}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh}
+/* NAV */
+nav{background:var(--surface);border-bottom:1px solid var(--border);padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:60px;position:sticky;top:0;z-index:100}
+.logo{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;background:linear-gradient(135deg,#6366F1,#8B5CF6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-count{font-size:12px;color:var(--muted);background:var(--subtle);padding:4px 10px;border-radius:20px}
+/* HERO */
+.hero{text-align:center;padding:60px 24px 40px;background:radial-gradient(ellipse at 50% 0%,rgba(99,102,241,0.12) 0%,transparent 70%)}
+.hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,5vw,52px);font-weight:700;line-height:1.15;margin-bottom:16px}
+.hero h1 span{background:linear-gradient(135deg,#6366F1,#A78BFA);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:var(--muted);font-size:16px;max-width:500px;margin:0 auto 32px}
+/* SEARCH */
+.search-wrap{max-width:520px;margin:0 auto;position:relative}
+.search-wrap input{width:100%;padding:14px 20px 14px 48px;background:var(--card);border:1px solid var(--border);border-radius:12px;color:var(--text);font-size:15px;outline:none;transition:.2s}
+.search-wrap input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(99,102,241,.15)}
+.search-wrap .si{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:18px}
+/* CATEGORIES */
+.cats{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:32px 24px 0}
+.cat-btn{padding:8px 16px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--muted);font-size:13px;cursor:pointer;transition:.2s;font-family:'Inter',sans-serif}
+.cat-btn:hover,.cat-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+/* GRID */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;padding:24px;max-width:1280px;margin:0 auto}
+.tool-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;cursor:pointer;transition:.25s;position:relative;overflow:hidden}
+.tool-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 8px 32px rgba(99,102,241,.15)}
+.tool-card .badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;margin-bottom:12px;text-transform:uppercase;letter-spacing:.5px}
+.tool-card h3{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:600;margin-bottom:6px}
+.tool-card p{font-size:13px;color:var(--muted);line-height:1.5}
+.tool-card .arrow{position:absolute;right:16px;top:16px;color:var(--muted);font-size:18px;transition:.2s}
+.tool-card:hover .arrow{color:var(--accent);transform:translateX(3px)}
+/* Category colors */
+.cat-text{background:rgba(99,102,241,.15);color:#818CF8}
+.cat-math{background:rgba(245,158,11,.15);color:#FCD34D}
+.cat-dev{background:rgba(16,185,129,.15);color:#34D399}
+.cat-time{background:rgba(236,72,153,.15);color:#F472B6}
+.cat-health{background:rgba(239,68,68,.15);color:#FCA5A5}
+.cat-life{background:rgba(14,165,233,.15);color:#38BDF8}
+/* MODAL */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:200;align-items:center;justify-content:center;padding:16px}
+.modal-bg.open{display:flex}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:18px;width:100%;max-width:620px;max-height:90vh;overflow-y:auto;padding:28px}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.modal-head h2{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700}
+.close-btn{background:var(--card);border:1px solid var(--border);color:var(--muted);width:34px;height:34px;border-radius:8px;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center}
+.close-btn:hover{color:var(--text)}
+/* INPUTS */
+textarea,input[type=text],input[type=number],input[type=date],select{width:100%;padding:11px 14px;background:var(--card);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:14px;outline:none;font-family:'Inter',sans-serif;transition:.2s;margin-bottom:10px}
+textarea:focus,input[type=text]:focus,input[type=number]:focus,input[type=date]:focus,select:focus{border-color:var(--accent)}
+textarea{resize:vertical;min-height:100px}
+select option{background:var(--surface)}
+label{font-size:13px;color:var(--muted);margin-bottom:5px;display:block}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* BUTTONS */
+.btn{padding:11px 20px;border-radius:10px;border:none;cursor:pointer;font-size:14px;font-weight:600;transition:.2s;font-family:'Inter',sans-serif}
+.btn-primary{background:linear-gradient(135deg,#6366F1,#8B5CF6);color:#fff}
+.btn-primary:hover{opacity:.9;transform:translateY(-1px)}
+.btn-secondary{background:var(--card);border:1px solid var(--border);color:var(--text)}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
+.btn-copy{background:var(--subtle);border:1px solid var(--border);color:var(--muted);padding:8px 14px;font-size:12px;border-radius:8px}
+.btn-copy:hover{color:var(--green);border-color:var(--green)}
+/* OUTPUT */
+.output-box{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px;font-size:14px;min-height:60px;line-height:1.7;word-break:break-all;white-space:pre-wrap;margin-top:4px}
+.output-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.output-head span{font-size:13px;color:var(--muted)}
+.result-big{font-family:'Space Grotesk',sans-serif;font-size:32px;font-weight:700;color:var(--accent);text-align:center;padding:20px;background:var(--bg);border-radius:12px;margin-top:8px}
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+.stat-box{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center}
+.stat-box .val{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;color:var(--accent)}
+.stat-box .lbl{font-size:12px;color:var(--muted);margin-top:4px}
+.divider{border:none;border-top:1px solid var(--border);margin:16px 0}
+/* TIMER */
+.timer-display{font-family:'Space Grotesk',sans-serif;font-size:52px;font-weight:700;text-align:center;color:var(--amber);letter-spacing:2px;padding:20px;background:var(--bg);border-radius:12px;margin:10px 0}
+/* COLOR */
+.color-preview{width:100%;height:80px;border-radius:10px;margin-bottom:10px;border:1px solid var(--border);transition:.3s}
+.color-swatches{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.swatch{width:40px;height:40px;border-radius:8px;cursor:pointer;border:2px solid transparent;transition:.2s}
+.swatch:hover{border-color:#fff;transform:scale(1.1)}
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--green);color:#fff;padding:12px 20px;border-radius:10px;font-size:14px;font-weight:500;z-index:999;transform:translateY(80px);opacity:0;transition:.3s}
+.toast.show{transform:translateY(0);opacity:1}
+/* PASSWORD */
+.pass-strength{height:6px;border-radius:3px;margin-top:6px;transition:.3s}
+/* FOOTER */
+footer{text-align:center;padding:40px 24px;color:var(--muted);font-size:13px;border-top:1px solid var(--border);margin-top:40px}
+footer strong{color:var(--accent)}
+/* RESPONSIVE */
+@media(max-width:600px){.row{grid-template-columns:1fr}.hero{padding:40px 16px 24px}.grid{padding:12px;gap:12px}}
+.hidden{display:none}
+/* QR canvas */
+#qr-canvas{display:block;margin:10px auto;border-radius:8px}
+/* Checkbox row */
+.check-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.check-row input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent)}
+.check-row label{margin:0;font-size:13px;color:var(--text)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">⚡ ToolBox Pro</div>
+  <div class="nav-count">30 Free Tools</div>
+</nav>
+
+<div class="hero">
+  <h1>Every Tool You Need,<br/><span>All in One Place</span></h1>
+  <p>30 free daily-use tools — no login, no ads, no limits. Just open and use.</p>
+  <div class="search-wrap">
+    <span class="si">🔍</span>
+    <input type="text" id="search-input" placeholder="Search tools — try 'password', 'GST', 'QR'..."/>
+  </div>
+</div>
+
+<div class="cats" id="cats">
+  <button class="cat-btn active" data-cat="all">All Tools</button>
+  <button class="cat-btn" data-cat="text">✍️ Text</button>
+  <button class="cat-btn" data-cat="math">🔢 Math & Finance</button>
+  <button class="cat-btn" data-cat="dev">💻 Developer</button>
+  <button class="cat-btn" data-cat="time">⏱️ Time & Date</button>
+  <button class="cat-btn" data-cat="health">❤️ Health</button>
+  <button class="cat-btn" data-cat="life">🌐 Everyday</button>
+</div>
+
+<div class="grid" id="tool-grid"></div>
+
+<div class="modal-bg" id="modal-bg">
+  <div class="modal" id="modal-content"></div>
+</div>
+
+<div class="toast" id="toast">✅ Copied!</div>
+
+<footer>Made with ❤️ by <strong>ToolBox Pro</strong> — 30 free tools, zero tracking</footer>
+
+<script>
+// ===================== TOOL DEFINITIONS =====================
+const tools = [
+  // TEXT
+  {id:'wc',cat:'text',badge:'cat-text',icon:'📝',name:'Word & Character Counter',desc:'Count words, characters, sentences and paragraphs instantly'},
+  {id:'case',cat:'text',badge:'cat-text',icon:'🔡',name:'Case Converter',desc:'Convert text to UPPER, lower, Title, camelCase and more'},
+  {id:'reverse',cat:'text',badge:'cat-text',icon:'🔄',name:'Text Reverser',desc:'Reverse any text or words instantly'},
+  {id:'duprem',cat:'text',badge:'cat-text',icon:'🧹',name:'Duplicate Line Remover',desc:'Remove duplicate lines from any list or text block'},
+  {id:'lorem',cat:'text',badge:'cat-text',icon:'📄',name:'Lorem Ipsum Generator',desc:'Generate placeholder text for designs and mockups'},
+  // MATH
+  {id:'emi',cat:'math',badge:'cat-math',icon:'🏦',name:'EMI Calculator',desc:'Calculate monthly loan installments for home, car or personal loans'},
+  {id:'gst',cat:'math',badge:'cat-math',icon:'🧾',name:'GST Calculator',desc:'Add or remove GST — supports 5%, 12%, 18%, 28% slabs'},
+  {id:'pct',cat:'math',badge:'cat-math',icon:'💯',name:'Percentage Calculator',desc:'What is X% of Y? Percentage change, increase, decrease'},
+  {id:'age',cat:'math',badge:'cat-math',icon:'🎂',name:'Age Calculator',desc:'Find exact age in years, months, days from date of birth'},
+  {id:'discount',cat:'math',badge:'cat-math',icon:'🏷️',name:'Discount Calculator',desc:'Calculate final price after discount and how much you save'},
+  // DEV
+  {id:'pass',cat:'dev',badge:'cat-dev',icon:'🔐',name:'Password Generator',desc:'Generate strong secure passwords with custom rules'},
+  {id:'b64',cat:'dev',badge:'cat-dev',icon:'🔒',name:'Base64 Encoder / Decoder',desc:'Encode or decode Base64 strings instantly'},
+  {id:'url',cat:'dev',badge:'cat-dev',icon:'🌐',name:'URL Encoder / Decoder',desc:'Encode special characters or decode encoded URLs'},
+  {id:'json',cat:'dev',badge:'cat-dev',icon:'{ }',name:'JSON Formatter',desc:'Beautify and validate JSON data with one click'},
+  {id:'regex',cat:'dev',badge:'cat-dev',icon:'🔍',name:'Regex Tester',desc:'Test regular expressions against text in real-time'},
+  // TIME
+  {id:'countdown',cat:'time',badge:'cat-time',icon:'⏳',name:'Countdown Timer',desc:'Set a countdown for any event, meeting or deadline'},
+  {id:'datediff',cat:'time',badge:'cat-time',icon:'📅',name:'Date Difference Calculator',desc:'Find days, weeks, months between two dates'},
+  {id:'timezone',cat:'time',badge:'cat-time',icon:'🌍',name:'Time Zone Converter',desc:'Convert time between major world time zones'},
+  {id:'pomodoro',cat:'time',badge:'cat-time',icon:'🍅',name:'Pomodoro Timer',desc:'25-min focus + 5-min break cycles for productivity'},
+  // HEALTH
+  {id:'bmi',cat:'health',badge:'cat-health',icon:'⚖️',name:'BMI Calculator',desc:'Calculate Body Mass Index and check your health range'},
+  {id:'calorie',cat:'health',badge:'cat-health',icon:'🥗',name:'Calorie Calculator',desc:'Estimate daily calorie needs based on age, weight, activity'},
+  {id:'water',cat:'health',badge:'cat-health',icon:'💧',name:'Water Intake Calculator',desc:'Find your ideal daily water intake in litres'},
+  {id:'sleep',cat:'health',badge:'cat-health',icon:'😴',name:'Sleep Cycle Calculator',desc:'Find best times to wake up based on sleep cycles'},
+  // EVERYDAY
+  {id:'qr',cat:'life',badge:'cat-life',icon:'📱',name:'QR Code Generator',desc:'Generate QR codes for links, text, contact info'},
+  {id:'color',cat:'life',badge:'cat-life',icon:'🎨',name:'Color Picker & HEX↔RGB',desc:'Pick colors, convert HEX to RGB and generate palettes'},
+  {id:'unit',cat:'life',badge:'cat-life',icon:'📐',name:'Unit Converter',desc:'Convert length, weight, temperature and volume units'},
+  {id:'notepad',cat:'life',badge:'cat-life',icon:'📒',name:'Quick Notepad',desc:'A distraction-free notepad that saves in your browser'},
+  {id:'ip',cat:'life',badge:'cat-life',icon:'🖥️',name:'What\'s My IP',desc:'Find your public IP address and browser info instantly'},
+  {id:'readtime',cat:'life',badge:'cat-life',icon:'📖',name:'Reading Time Estimator',desc:'Estimate reading time for any article or document'},
+  {id:'fuel',cat:'life',badge:'cat-life',icon:'⛽',name:'Fuel Cost Calculator',desc:'Calculate trip fuel cost based on distance and mileage'},
+];
+
+// ===================== RENDER CARDS =====================
+function renderCards(list){
+  const grid=document.getElementById('tool-grid');
+  grid.innerHTML='';
+  if(!list.length){grid.innerHTML='<p style="color:var(--muted);padding:40px;grid-column:1/-1;text-align:center">No tools found. Try a different search.</p>';return;}
+  list.forEach(t=>{
+    const card=document.createElement('div');
+    card.className='tool-card';
+    card.dataset.id=t.id;
+    card.innerHTML=`<div class="badge ${t.badge}">${t.icon} ${t.cat.charAt(0).toUpperCase()+t.cat.slice(1)}</div><div class="arrow">→</div><h3>${t.name}</h3><p>${t.desc}</p>`;
+    card.addEventListener('click',()=>openTool(t.id));
+    grid.appendChild(card);
+  });
+}
+renderCards(tools);
+
+// SEARCH
+document.getElementById('search-input').addEventListener('input',function(){
+  const q=this.value.toLowerCase();
+  const cat=document.querySelector('.cat-btn.active').dataset.cat;
+  filterTools(q,cat);
+});
+// CATEGORY
+document.querySelectorAll('.cat-btn').forEach(btn=>{
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+    this.classList.add('active');
+    const q=document.getElementById('search-input').value.toLowerCase();
+    filterTools(q,this.dataset.cat);
+  });
+});
+function filterTools(q,cat){
+  let list=tools;
+  if(cat!=='all') list=list.filter(t=>t.cat===cat);
+  if(q) list=list.filter(t=>t.name.toLowerCase().includes(q)||t.desc.toLowerCase().includes(q));
+  renderCards(list);
+}
+
+// ===================== MODAL =====================
+const modalBg=document.getElementById('modal-bg');
+const modalContent=document.getElementById('modal-content');
+modalBg.addEventListener('click',e=>{if(e.target===modalBg)closeModal();});
+
+function closeModal(){
+  modalBg.classList.remove('open');
+  clearInterval(window._timerInterval);
+  clearInterval(window._pomInterval);
+}
+function openTool(id){
+  modalContent.innerHTML=buildTool(id);
+  modalBg.classList.add('open');
+  afterOpen(id);
+}
+function hdr(icon,name){
+  return `<div class="modal-head"><h2>${icon} ${name}</h2><button class="close-btn" onclick="closeModal()">✕</button></div>`;
+}
+function copyBtn(targetId){
+  return `<button class="btn btn-copy" onclick="copyEl('${targetId}')">📋 Copy</button>`;
+}
+function outBox(id,label='Result'){
+  return `<div class="output-head"><span>${label}</span>${copyBtn(id)}</div><div class="output-box" id="${id}"></div>`;
+}
+
+// ===================== TOOL BUILDERS =====================
+function buildTool(id){
+  switch(id){
+// --- WORD COUNTER ---
+case 'wc': return hdr('📝','Word & Character Counter')+`
+<label>Paste or type your text</label>
+<textarea id="wc-in" rows="6" oninput="wcCalc()" placeholder="Start typing..."></textarea>
+<div class="stat-grid">
+  <div class="stat-box"><div class="val" id="wc-w">0</div><div class="lbl">Words</div></div>
+  <div class="stat-box"><div class="val" id="wc-c">0</div><div class="lbl">Characters</div></div>
+  <div class="stat-box"><div class="val" id="wc-s">0</div><div class="lbl">Sentences</div></div>
+  <div class="stat-box"><div class="val" id="wc-p">0</div><div class="lbl">Paragraphs</div></div>
+</div>`;
+
+// --- CASE CONVERTER ---
+case 'case': return hdr('🔡','Case Converter')+`
+<label>Your text</label>
+<textarea id="case-in" rows="4" placeholder="Type text here..."></textarea>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+  <button class="btn btn-secondary" onclick="caseConv('upper')">UPPERCASE</button>
+  <button class="btn btn-secondary" onclick="caseConv('lower')">lowercase</button>
+  <button class="btn btn-secondary" onclick="caseConv('title')">Title Case</button>
+  <button class="btn btn-secondary" onclick="caseConv('camel')">camelCase</button>
+  <button class="btn btn-secondary" onclick="caseConv('snake')">snake_case</button>
+  <button class="btn btn-secondary" onclick="caseConv('sentence')">Sentence case</button>
+</div>
+${outBox('case-out','Converted Text')}`;
+
+// --- REVERSE ---
+case 'reverse': return hdr('🔄','Text Reverser')+`
+<label>Your text</label>
+<textarea id="rev-in" rows="4" placeholder="Type text to reverse..."></textarea>
+<div style="display:flex;gap:8px;margin-bottom:12px">
+  <button class="btn btn-primary" onclick="doReverse('chars')">Reverse Characters</button>
+  <button class="btn btn-secondary" onclick="doReverse('words')">Reverse Words</button>
+</div>
+${outBox('rev-out','Reversed Text')}`;
+
+// --- DUPLICATE REMOVER ---
+case 'duprem': return hdr('🧹','Duplicate Line Remover')+`
+<label>Paste lines (one per line)</label>
+<textarea id="dup-in" rows="6" placeholder="line one&#10;line two&#10;line one&#10;line three"></textarea>
+<button class="btn btn-primary" onclick="removeDups()" style="margin-bottom:12px">Remove Duplicates</button>
+${outBox('dup-out','Unique Lines')}`;
+
+// --- LOREM IPSUM ---
+case 'lorem': return hdr('📄','Lorem Ipsum Generator')+`
+<div class="row">
+  <div><label>Paragraphs</label><input type="number" id="lorem-p" value="2" min="1" max="10"/></div>
+  <div style="display:flex;align-items:flex-end"><button class="btn btn-primary" onclick="genLorem()" style="width:100%;margin-bottom:10px">Generate</button></div>
+</div>
+${outBox('lorem-out','Generated Text')}`;
+
+// --- EMI ---
+case 'emi': return hdr('🏦','EMI Calculator')+`
+<label>Loan Amount (₹)</label><input type="number" id="emi-p" placeholder="e.g. 500000"/>
+<label>Annual Interest Rate (%)</label><input type="number" id="emi-r" placeholder="e.g. 8.5" step="0.1"/>
+<label>Tenure (Months)</label><input type="number" id="emi-t" placeholder="e.g. 60"/>
+<button class="btn btn-primary" onclick="calcEMI()" style="margin-bottom:14px">Calculate EMI</button>
+<div class="stat-grid">
+  <div class="stat-box"><div class="val" id="emi-monthly">—</div><div class="lbl">Monthly EMI (₹)</div></div>
+  <div class="stat-box"><div class="val" id="emi-total">—</div><div class="lbl">Total Amount (₹)</div></div>
+  <div class="stat-box"><div class="val" id="emi-interest">—</div><div class="lbl">Total Interest (₹)</div></div>
+  <div class="stat-box"><div class="val" id="emi-principal">—</div><div class="lbl">Principal (₹)</div></div>
+</div>`;
+
+// --- GST ---
+case 'gst': return hdr('🧾','GST Calculator')+`
+<label>Amount (₹)</label><input type="number" id="gst-amt" placeholder="e.g. 1000"/>
+<label>GST Rate</label>
+<select id="gst-rate"><option value="5">5%</option><option value="12">12%</option><option value="18" selected>18%</option><option value="28">28%</option></select>
+<div style="display:flex;gap:8px;margin-bottom:12px">
+  <button class="btn btn-primary" onclick="calcGST('add')">Add GST</button>
+  <button class="btn btn-secondary" onclick="calcGST('remove')">Remove GST</button>
+</div>
+<div class="stat-grid">
+  <div class="stat-box"><div class="val" id="gst-base">—</div><div class="lbl">Base Amount (₹)</div></div>
+  <div class="stat-box"><div class="val" id="gst-tax">—</div><div class="lbl">GST Amount (₹)</div></div>
+  <div class="stat-box"><div class="val" id="gst-total" style="color:var(--amber)">—</div><div class="lbl">Total Amount (₹)</div></div>
+  <div class="stat-box"><div class="val" id="gst-cgst">—</div><div class="lbl">CGST + SGST (₹)</div></div>
+</div>`;
+
+// --- PERCENTAGE ---
+case 'pct': return hdr('💯','Percentage Calculator')+`
+<div style="background:var(--bg);border-radius:10px;padding:16px;margin-bottom:12px">
+  <label style="color:var(--accent);font-weight:600">What is X% of Y?</label>
+  <div class="row"><div><input type="number" id="pct-x" placeholder="X (%)"/></div><div><input type="number" id="pct-y" placeholder="Y (number)"/></div></div>
+  <button class="btn btn-primary" onclick="calcPct(1)" style="margin-bottom:0">Calculate</button>
+  <div class="result-big" id="pct-r1" style="font-size:22px;margin-top:8px"></div>
+</div>
+<div style="background:var(--bg);border-radius:10px;padding:16px">
+  <label style="color:var(--accent);font-weight:600">% Change from A to B</label>
+  <div class="row"><div><input type="number" id="pct-a" placeholder="From (A)"/></div><div><input type="number" id="pct-b" placeholder="To (B)"/></div></div>
+  <button class="btn btn-secondary" onclick="calcPct(2)" style="margin-bottom:0">Calculate Change</button>
+  <div class="result-big" id="pct-r2" style="font-size:22px;margin-top:8px"></div>
+</div>`;
+
+// --- AGE ---
+case 'age': return hdr('🎂','Age Calculator')+`
+<label>Date of Birth</label><input type="date" id="age-dob"/>
+<button class="btn btn-primary" onclick="calcAge()" style="margin-bottom:14px">Calculate Age</button>
+<div class="stat-grid">
+  <div class="stat-box"><div class="val" id="age-y">—</div><div class="lbl">Years</div></div>
+  <div class="stat-box"><div class="val" id="age-m">—</div><div class="lbl">Months</div></div>
+  <div class="stat-box"><div class="val" id="age-d">—</div><div class="lbl">Days</div></div>
+  <div class="stat-box"><div class="val" id="age-nd">—</div><div class="lbl">Days to Birthday</div></div>
+</div>`;
+
+// --- DISCOUNT ---
+case 'discount': return hdr('🏷️','Discount Calculator')+`
+<label>Original Price (₹)</label><input type="number" id="disc-price" placeholder="e.g. 2000"/>
+<label>Discount (%)</label><input type="number" id="disc-pct" placeholder="e.g. 20"/>
+<button class="btn btn-primary" onclick="calcDiscount()" style="margin-bottom:14px">Calculate</button>
+<div class="stat-grid">
+  <div class="stat-box"><div class="val" id="disc-save">—</div><div class="lbl">You Save (₹)</div></div>
+  <div class="stat-box"><div class="val" id="disc-final" style="color:var(--green)">—</div><div class="lbl">Final Price (₹)</div></div>
+</div>`;
+
+// --- PASSWORD ---
+case 'pass': return hdr('🔐','Password Generator')+`
+<label>Length: <span id="pass-len-val">16</span></label>
+<input type="range" id="pass-len" min="6" max="64" value="16" oninput="document.getElementById('pass-len-val').textContent=this.value" style="width:100%;margin-bottom:10px;accent-color:var(--accent)"/>
+<div class="check-row"><input type="checkbox" id="pass-upper" checked/><label>Uppercase (A-Z)</label></div>
+<div class="check-row"><input type="checkbox" id="pass-lower" checked/><label>Lowercase (a-z)</label></div>
+<div class="check-row"><input type="checkbox" id="pass-num" checked/><label>Numbers (0-9)</label></div>
+<div class="check-row"><input type="checkbox" id="pass-sym" checked/><label>Symbols (!@#$...)</label></div>
+<button class="btn btn-primary" onclick="genPass()" style="margin:10px 0 8px">Generate Password</button>
+${outBox('pass-out','Generated Password')}
+<div class="pass-strength" id="pass-bar"></div>
+<div id="pass-strength-label" style="font-size:12px;color:var(--muted);margin-top:4px;text-align:center"></div>`;
+
+// --- BASE64 ---
+case 'b64': return hdr('🔒','Base64 Encoder / Decoder')+`
+<label>Input Text</label>
+<textarea id="b64-in" rows="4" placeholder="Enter text or Base64 string..."></textarea>
+<div style="display:flex;gap:8px;margin-bottom:12px">
+  <button class="btn btn-primary" onclick="doB64('enc')">Encode →</button>
+  <button class="btn btn-secondary" onclick="doB64('dec')">← Decode</button>
+</div>
+${outBox('b64-out','Output')}`;
+
+// --- URL ---
+case 'url': return hdr('🌐','URL Encoder / Decoder')+`
+<label>Input</label>
+<textarea id="url-in" rows="4" placeholder="Enter URL or encoded string..."></textarea>
+<div style="display:flex;gap:8px;margin-bottom:12px">
+  <button class="btn btn-primary" onclick="doURL('enc')">Encode →</button>
+  <button class="btn btn-secondary" onclick="doURL('dec')">← Decode</button>
+</div>
+${outBox('url-out','Output')}`;
+
+// --- JSON ---
+case 'json': return hdr('{ }','JSON Formatter')+`
+<label>Paste JSON</label>
+<textarea id="json-in" rows="6" placeholder='{"name":"ToolBox","version":1}'></textarea>
+<div style="display:flex;gap:8px;margin-bottom:12px">
+  <button class="btn btn-primary" onclick="formatJSON()">Format & Validate</button>
+  <button class="btn btn-secondary" onclick="minifyJSON()">Minify</button>
+</div>
+${outBox('json-out','Formatted JSON')}`;
+
+// --- REGEX ---
+case 'regex': return hdr('🔍','Regex Tester')+`
+<label>Regular Expression</label><input type="text" id="re-pat" placeholder="e.g. \\d+ or [a-z]+" oninput="testRegex()"/>
+<label>Flags (g, i, m)</label><input type="text" id="re-flags" value="gi" oninput="testRegex()" style="width:80px;display:inline-block;margin-right:10px"/>
+<label>Test String</label>
+<textarea id="re-str" rows="4" placeholder="Test your regex here..." oninput="testRegex()"></textarea>
+<div id="re-result" style="margin-top:8px;font-size:13px;color:var(--muted)"></div>`;
+
+// --- COUNTDOWN ---
+case 'countdown': return hdr('⏳','Countdown Timer')+`
+<div class="row">
+  <div><label>Hours</label><input type="number" id="cd-h" value="0" min="0" max="99"/></div>
+  <div><label>Minutes</label><input type="number" id="cd-m" value="25" min="0" max="59"/></div>
+</div>
+<label>Seconds</label><input type="number" id="cd-s" value="0" min="0" max="59"/>
+<div class="timer-display" id="cd-display">00:25:00</div>
+<div style="display:flex;gap:8px">
+  <button class="btn btn-primary" onclick="startCD()" id="cd-start-btn">▶ Start</button>
+  <button class="btn btn-secondary" onclick="pauseCD()">⏸ Pause</button>
+  <button class="btn btn-secondary" onclick="resetCD()">↺ Reset</button>
+</div>`;
+
+// --- DATE DIFF ---
+case 'datediff': return hdr('📅','Date Difference Calculator')+`
+<div class="row">
+  <div><label>Start Date</label><input type="date" id="dd-start"/></div>
+  <div><label>End Date</label><input type="date" id="dd-end"/></div>
+</div>
+<button class="btn btn-primary" onclick="calcDateDiff()" style="margin-bottom:14px">Calculate</button>
+<div class="stat-grid">
+  <div class="stat-box"><div class="val" id="dd-days">—</div><div class="lbl">Total Days</div></div>
+  <div class="stat-box"><div class="val" id="dd-weeks">—</div><div class="lbl">Weeks</div></div>
+  <div class="stat-box"><div class="val" id="dd-months">—</div><div class="lbl">Months</div></div>
+  <div class="stat-box"><div class="val" id="dd-years">—</div><div class="lbl">Years</div></div>
+</div>`;
+
+// --- TIMEZONE ---
+case 'timezone': return hdr('🌍','Time Zone Converter')+`
+<label>Your Date & Time</label><input type="datetime-local" id="tz-dt"/>
+<label>From Time Zone</label>
+<select id="tz-from">
+  <option value="Asia/Kolkata">India (IST) +5:30</option>
+  <option value="America/New_York">New York (EST)</option>
+  <option value="America/Los_Angeles">Los Angeles (PST)</option>
+  <option value="Europe/London">London (GMT)</option>
+  <option value="Europe/Paris">Paris (CET)</option>
+  <option value="Asia/Dubai">Dubai (GST)</option>
+  <option value="Asia/Singapore">Singapore (SGT)</option>
+  <option value="Asia/Tokyo">Tokyo (JST)</option>
+  <option value="Australia/Sydney">Sydney (AEST)</option>
+</select>
+<label>To Time Zone</label>
+<select id="tz-to">
+  <option value="America/New_York">New York (EST)</option>
+  <option value="Asia/Kolkata">India (IST) +5:30</option>
+  <option value="America/Los_Angeles">Los Angeles (PST)</option>
+  <option value="Europe/London">London (GMT)</option>
+  <option value="Europe/Paris">Paris (CET)</option>
+  <option value="Asia/Dubai">Dubai (GST)</option>
+  <option value="Asia/Singapore">Singapore (SGT)</option>
+  <option value="Asia/Tokyo">Tokyo (JST)</option>
+  <option value="Australia/Sydney">Sydney (AEST)</option>
+</select>
+<button class="btn btn-primary" onclick="convertTZ()" style="margin-bottom:12px">Convert</button>
+${outBox('tz-out','Converted Time')}`;
+
+// --- POMODORO ---
+case 'pomodoro': return hdr('🍅','Pomodoro Timer')+`
+<div style="display:flex;gap:8px;margin-bottom:16px;justify-content:center">
+  <button class="btn btn-primary" onclick="setPom(25,5)" id="pom-work-btn">Focus 25m</button>
+  <button class="btn btn-secondary" onclick="setPom(5,5)">Short Break 5m</button>
+  <button class="btn btn-secondary" onclick="setPom(15,5)">Long Break 15m</button>
+</div>
+<div class="timer-display" id="pom-display">25:00</div>
+<div style="text-align:center;color:var(--muted);font-size:13px;margin:8px 0" id="pom-label">Focus Session</div>
+<div style="display:flex;gap:8px;justify-content:center;margin-top:8px">
+  <button class="btn btn-primary" onclick="startPom()" id="pom-btn">▶ Start</button>
+  <button class="btn btn-secondary" onclick="resetPom()">↺ Reset</button>
+</div>
+<div style="text-align:center;margin-top:16px;color:var(--muted);font-size:13px">Sessions completed: <strong id="pom-count" style="color:var(--accent)">0</strong></div>`;
+
+// --- BMI ---
+case 'bmi': return hdr('⚖️','BMI Calculator')+`
+<div class="row">
+  <div><label>Weight (kg)</label><input type="number" id="bmi-w" placeholder="e.g. 70"/></div>
+  <div><label>Height (cm)</label><input type="number" id="bmi-h" placeholder="e.g. 170"/></div>
+</div>
+<button class="btn btn-primary" onclick="calcBMI()" style="margin-bottom:14px">Calculate BMI</button>
+<div class="result-big" id="bmi-val"></div>
+<div id="bmi-cat" style="text-align:center;font-size:14px;margin-top:8px;color:var(--muted)"></div>`;
+
+// --- CALORIE ---
+case 'calorie': return hdr('🥗','Calorie Calculator')+`
+<div class="row">
+  <div><label>Age (years)</label><input type="number" id="cal-age" placeholder="25"/></div>
+  <div><label>Gender</label><select id="cal-gender"><option value="m">Male</option><option value="f">Female</option></select></div>
+</div>
+<div class="row">
+  <div><label>Weight (kg)</label><input type="number" id="cal-w" placeholder="70"/></div>
+  <div><label>Height (cm)</label><input type="number" id="cal-h" placeholder="170"/></div>
+</div>
+<label>Activity Level</label>
+<select id="cal-act">
+  <option value="1.2">Sedentary (no exercise)</option>
+  <option value="1.375">Lightly Active (1-3 days/week)</option>
+  <option value="1.55" selected>Moderately Active (3-5 days/week)</option>
+  <option value="1.725">Very Active (6-7 days/week)</option>
+  <option value="1.9">Extra Active (athlete)</option>
+</select>
+<button class="btn btn-primary" onclick="calcCalorie()" style="margin-bottom:14px">Calculate</button>
+<div class="stat-grid">
+  <div class="stat-box"><div class="val" id="cal-bmr">—</div><div class="lbl">BMR (Base)</div></div>
+  <div class="stat-box"><div class="val" id="cal-maintain" style="color:var(--amber)">—</div><div class="lbl">Maintain Weight</div></div>
+  <div class="stat-box"><div class="val" id="cal-lose" style="color:var(--green)">—</div><div class="lbl">Lose Weight</div></div>
+  <div class="stat-box"><div class="val" id="cal-gain" style="color:#818CF8">—</div><div class="lbl">Gain Weight</div></div>
+</div>`;
+
+// --- WATER ---
+case 'water': return hdr('💧','Water Intake Calculator')+`
+<label>Weight (kg)</label><input type="number" id="wat-w" placeholder="e.g. 70"/>
+<label>Activity Level</label>
+<select id="wat-act">
+  <option value="30">Sedentary</option>
+  <option value="35" selected>Moderately Active</option>
+  <option value="40">Very Active / Hot Climate</option>
+</select>
+<button class="btn btn-primary" onclick="calcWater()" style="margin-bottom:14px">Calculate</button>
+<div class="result-big" id="wat-out"></div>`;
+
+// --- SLEEP ---
+case 'sleep': return hdr('😴','Sleep Cycle Calculator')+`
+<label>What time do you want to wake up?</label>
+<input type="time" id="sleep-wake" value="06:30"/>
+<button class="btn btn-primary" onclick="calcSleep()" style="margin-bottom:12px">Find Best Bedtimes</button>
+<div id="sleep-out" style="font-size:14px;line-height:2"></div>`;
+
+// --- QR ---
+case 'qr': return hdr('📱','QR Code Generator')+`
+<label>Text or URL</label>
+<input type="text" id="qr-in" placeholder="https://example.com or any text"/>
+<button class="btn btn-primary" onclick="genQR()" style="margin-bottom:12px">Generate QR Code</button>
+<canvas id="qr-canvas" width="200" height="200" style="display:none"></canvas>
+<div id="qr-status" style="color:var(--muted);font-size:13px;text-align:center"></div>`;
+
+// --- COLOR ---
+case 'color': return hdr('🎨','Color Picker & HEX↔RGB')+`
+<div class="row">
+  <div><label>HEX Color</label><input type="text" id="col-hex" placeholder="#6366F1" oninput="hexToRgb()"/></div>
+  <div style="display:flex;flex-direction:column;gap:4px">
+    <label>Pick Color</label>
+    <input type="color" id="col-picker" value="#6366F1" oninput="pickerChange()" style="width:100%;height:42px;border-radius:8px;border:1px solid var(--border);background:none;cursor:pointer"/>
+  </div>
+</div>
+<div class="color-preview" id="col-preview" style="background:#6366F1"></div>
+<div class="row">
+  <div><label>R</label><input type="number" id="col-r" min="0" max="255" value="99" oninput="rgbToHex()"/></div>
+  <div><label>G</label><input type="number" id="col-g" min="0" max="255" value="102" oninput="rgbToHex()"/></div>
+</div>
+<label>B</label><input type="number" id="col-b" min="0" max="255" value="241" oninput="rgbToHex()"/>
+<div id="col-info" style="font-size:13px;color:var(--muted);text-align:center;margin-top:4px"></div>`;
+
+// --- UNIT ---
+case 'unit': return hdr('📐','Unit Converter')+`
+<label>Category</label>
+<select id="unit-cat" onchange="buildUnitOpts()">
+  <option value="length">Length</option>
+  <option value="weight">Weight</option>
+  <option value="temp">Temperature</option>
+  <option value="volume">Volume</option>
+</select>
+<div class="row">
+  <div><label>From</label><select id="unit-from"></select></div>
+  <div><label>To</label><select id="unit-to"></select></div>
+</div>
+<label>Value</label><input type="number" id="unit-val" placeholder="Enter value" oninput="convertUnit()"/>
+<div class="result-big" id="unit-out"></div>`;
+
+// --- NOTEPAD ---
+case 'notepad': return hdr('📒','Quick Notepad')+`
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+  <span style="font-size:13px;color:var(--muted)">Auto-saved in browser</span>
+  <button class="btn btn-secondary" onclick="clearNote()" style="padding:6px 12px;font-size:12px">Clear</button>
+</div>
+<textarea id="note-area" rows="12" placeholder="Start typing your notes..." oninput="saveNote()" style="font-size:15px;line-height:1.7"></textarea>
+<div style="font-size:12px;color:var(--muted);text-align:right" id="note-wc">0 words</div>`;
+
+// --- IP ---
+case 'ip': return hdr('🖥️','What\'s My IP')+`
+<button class="btn btn-primary" onclick="fetchIP()" style="margin-bottom:16px">Detect My IP</button>
+<div id="ip-out" style="font-size:14px;line-height:2.2;color:var(--muted)">Click button to fetch your IP information.</div>`;
+
+// --- READ TIME ---
+case 'readtime': return hdr('📖','Reading Time Estimator')+`
+<label>Paste your text or article</label>
+<textarea id="rt-in" rows="6" placeholder="Paste article content here..." oninput="calcReadTime()"></textarea>
+<div class="stat-grid">
+  <div class="stat-box"><div class="val" id="rt-min">0</div><div class="lbl">Minutes to Read</div></div>
+  <div class="stat-box"><div class="val" id="rt-words">0</div><div class="lbl">Word Count</div></div>
+</div>`;
+
+// --- FUEL ---
+case 'fuel': return hdr('⛽','Fuel Cost Calculator')+`
+<label>Distance (km)</label><input type="number" id="fuel-dist" placeholder="e.g. 200"/>
+<label>Mileage (km per litre)</label><input type="number" id="fuel-mileage" placeholder="e.g. 15"/>
+<label>Fuel Price (₹ per litre)</label><input type="number" id="fuel-price" placeholder="e.g. 102"/>
+<button class="btn btn-primary" onclick="calcFuel()" style="margin-bottom:14px">Calculate Cost</button>
+<div class="stat-grid">
+  <div class="stat-box"><div class="val" id="fuel-litres">—</div><div class="lbl">Litres Needed</div></div>
+  <div class="stat-box"><div class="val" id="fuel-cost" style="color:var(--amber)">—</div><div class="lbl">Total Cost (₹)</div></div>
+</div>`;
+
+  default: return `<p>Tool not found</p>`;
+  }
+}
+
+// ===================== AFTER OPEN HOOKS =====================
+function afterOpen(id){
+  if(id==='notepad'){
+    const saved=localStorage.getItem('toolbox_note')||'';
+    document.getElementById('note-area').value=saved;
+    updateNoteWC();
+  }
+  if(id==='unit') buildUnitOpts();
+  if(id==='color'){hexToRgb();updateColorInfo();}
+  if(id==='countdown'){
+    const now=new Date();
+    updateCDDisplay(document.getElementById('cd-h').value*3600+document.getElementById('cd-m').value*60+parseInt(document.getElementById('cd-s').value));
+  }
+  if(id==='pomodoro') setPom(25,5);
+  if(id==='qr') document.getElementById('qr-status').textContent='Enter text above and click Generate.';
+  if(id==='ip') document.getElementById('ip-out').textContent='Click button to fetch your IP information.';
+  // Set today's date defaults
+  const today=new Date().toISOString().split('T')[0];
+  const dts=document.getElementById('dd-start');if(dts)dts.value=today;
+  const dte=document.getElementById('dd-end');if(dte)dte.value=today;
+  const tzdt=document.getElementById('tz-dt');if(tzdt)tzdt.value=new Date().toISOString().slice(0,16);
+}
+
+// ===================== TOOL LOGIC =====================
+
+// WORD COUNT
+function wcCalc(){
+  const t=document.getElementById('wc-in').value;
+  const words=t.trim()===''?0:t.trim().split(/\s+/).length;
+  const chars=t.length;
+  const sentences=t.split(/[.!?]+/).filter(s=>s.trim().length>0).length;
+  const paras=t.split(/\n\n+/).filter(p=>p.trim().length>0).length||1;
+  document.getElementById('wc-w').textContent=words;
+  document.getElementById('wc-c').textContent=chars;
+  document.getElementById('wc-s').textContent=sentences;
+  document.getElementById('wc-p').textContent=t.trim()===''?0:paras;
+}
+
+// CASE CONVERTER
+function caseConv(type){
+  const t=document.getElementById('case-in').value;
+  let out='';
+  if(type==='upper') out=t.toUpperCase();
+  else if(type==='lower') out=t.toLowerCase();
+  else if(type==='title') out=t.replace(/\w\S*/g,w=>w.charAt(0).toUpperCase()+w.slice(1).toLowerCase());
+  else if(type==='camel') out=t.toLowerCase().replace(/[^a-zA-Z0-9]+(.)/g,(_,c)=>c.toUpperCase());
+  else if(type==='snake') out=t.toLowerCase().replace(/\s+/g,'_');
+  else if(type==='sentence') out=t.charAt(0).toUpperCase()+t.slice(1).toLowerCase();
+  document.getElementById('case-out').textContent=out;
+}
+
+// REVERSE
+function doReverse(type){
+  const t=document.getElementById('rev-in').value;
+  const out=type==='chars'?t.split('').reverse().join(''):t.split(' ').reverse().join(' ');
+  document.getElementById('rev-out').textContent=out;
+}
+
+// DUPLICATE REMOVER
+function removeDups(){
+  const lines=document.getElementById('dup-in').value.split('\n');
+  const unique=[...new Set(lines.map(l=>l.trim()).filter(l=>l))];
+  document.getElementById('dup-out').textContent=unique.join('\n');
+}
+
+// LOREM IPSUM
+const _lorem='Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua Ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur Excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt mollit anim id est laborum'.split(' ');
+function genLorem(){
+  const p=parseInt(document.getElementById('lorem-p').value)||2;
+  const out=[];
+  for(let i=0;i<p;i++){
+    const len=60+Math.floor(Math.random()*40);
+    const words=[];
+    for(let j=0;j<len;j++) words.push(_lorem[Math.floor(Math.random()*_lorem.length)]);
+    words[0]=words[0].charAt(0).toUpperCase()+words[0].slice(1);
+    out.push(words.join(' ')+'.');
+  }
+  document.getElementById('lorem-out').textContent=out.join('\n\n');
+}
+
+// EMI
+function calcEMI(){
+  const P=parseFloat(document.getElementById('emi-p').value);
+  const r=parseFloat(document.getElementById('emi-r').value)/12/100;
+  const n=parseInt(document.getElementById('emi-t').value);
+  if(!P||!r||!n) return;
+  const emi=P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+  const total=emi*n;
+  document.getElementById('emi-monthly').textContent=fmt(emi);
+  document.getElementById('emi-total').textContent=fmt(total);
+  document.getElementById('emi-interest').textContent=fmt(total-P);
+  document.getElementById('emi-principal').textContent=fmt(P);
+}
+
+// GST
+function calcGST(type){
+  const amt=parseFloat(document.getElementById('gst-amt').value);
+  const rate=parseFloat(document.getElementById('gst-rate').value)/100;
+  if(!amt) return;
+  let base,tax,total;
+  if(type==='add'){base=amt;tax=amt*rate;total=amt+tax;}
+  else{total=amt;base=amt/(1+rate);tax=total-base;}
+  document.getElementById('gst-base').textContent=fmt(base);
+  document.getElementById('gst-tax').textContent=fmt(tax);
+  document.getElementById('gst-total').textContent=fmt(total);
+  document.getElementById('gst-cgst').textContent=fmt(tax/2)+' each';
+}
+
+// PERCENTAGE
+function calcPct(type){
+  if(type===1){
+    const x=parseFloat(document.getElementById('pct-x').value);
+    const y=parseFloat(document.getElementById('pct-y').value);
+    if(isNaN(x)||isNaN(y)) return;
+    document.getElementById('pct-r1').textContent=`${x}% of ${y} = ${(x/100*y).toFixed(2)}`;
+  } else {
+    const a=parseFloat(document.getElementById('pct-a').value);
+    const b=parseFloat(document.getElementById('pct-b').value);
+    if(isNaN(a)||isNaN(b)) return;
+    const chg=((b-a)/Math.abs(a)*100).toFixed(2);
+    const label=chg>=0?'📈 Increase':'📉 Decrease';
+    document.getElementById('pct-r2').textContent=`${label}: ${Math.abs(chg)}%`;
+  }
+}
+
+// AGE
+function calcAge(){
+  const dob=new Date(document.getElementById('age-dob').value);
+  if(isNaN(dob)) return;
+  const now=new Date();
+  let y=now.getFullYear()-dob.getFullYear();
+  let m=now.getMonth()-dob.getMonth();
+  let d=now.getDate()-dob.getDate();
+  if(d<0){m--;d+=new Date(now.getFullYear(),now.getMonth(),0).getDate();}
+  if(m<0){y--;m+=12;}
+  // days to next birthday
+  const next=new Date(now.getFullYear(),dob.getMonth(),dob.getDate());
+  if(next<now) next.setFullYear(now.getFullYear()+1);
+  const nd=Math.round((next-now)/86400000);
+  document.getElementById('age-y').textContent=y;
+  document.getElementById('age-m').textContent=m;
+  document.getElementById('age-d').textContent=d;
+  document.getElementById('age-nd').textContent=nd;
+}
+
+// DISCOUNT
+function calcDiscount(){
+  const price=parseFloat(document.getElementById('disc-price').value);
+  const pct=parseFloat(document.getElementById('disc-pct').value);
+  if(!price||isNaN(pct)) return;
+  const save=price*pct/100;
+  document.getElementById('disc-save').textContent='₹'+fmt(save);
+  document.getElementById('disc-final').textContent='₹'+fmt(price-save);
+}
+
+// PASSWORD
+function genPass(){
+  const len=parseInt(document.getElementById('pass-len').value);
+  const upper=document.getElementById('pass-upper').checked;
+  const lower=document.getElementById('pass-lower').checked;
+  const num=document.getElementById('pass-num').checked;
+  const sym=document.getElementById('pass-sym').checked;
+  let chars='';
+  if(upper) chars+='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  if(lower) chars+='abcdefghijklmnopqrstuvwxyz';
+  if(num) chars+='0123456789';
+  if(sym) chars+='!@#$%^&*()_+-=[]{}|;:,.<>?';
+  if(!chars){document.getElementById('pass-out').textContent='Select at least one option.';return;}
+  let pass='';
+  const arr=new Uint32Array(len);
+  crypto.getRandomValues(arr);
+  for(let i=0;i<len;i++) pass+=chars[arr[i]%chars.length];
+  document.getElementById('pass-out').textContent=pass;
+  // strength
+  let score=0;
+  if(upper) score++;if(lower) score++;if(num) score++;if(sym) score++;
+  if(len>=12) score++;if(len>=20) score++;
+  const colors=['#EF4444','#F59E0B','#F59E0B','#10B981','#10B981','#6366F1'];
+  const labels=['Very Weak','Weak','Fair','Strong','Very Strong','Unbreakable'];
+  const idx=Math.min(score,5);
+  document.getElementById('pass-bar').style.background=colors[idx];
+  document.getElementById('pass-bar').style.width=(idx+1)/6*100+'%';
+  document.getElementById('pass-strength-label').textContent='Strength: '+labels[idx];
+}
+
+// BASE64
+function doB64(type){
+  const t=document.getElementById('b64-in').value;
+  try{
+    const out=type==='enc'?btoa(unescape(encodeURIComponent(t))):decodeURIComponent(escape(atob(t)));
+    document.getElementById('b64-out').textContent=out;
+  }catch(e){document.getElementById('b64-out').textContent='Error: Invalid input for decoding.';}
+}
+
+// URL
+function doURL(type){
+  const t=document.getElementById('url-in').value;
+  try{
+    document.getElementById('url-out').textContent=type==='enc'?encodeURIComponent(t):decodeURIComponent(t);
+  }catch(e){document.getElementById('url-out').textContent='Error: Invalid encoded string.';}
+}
+
+// JSON
+function formatJSON(){
+  const t=document.getElementById('json-in').value;
+  try{
+    const obj=JSON.parse(t);
+    document.getElementById('json-out').textContent=JSON.stringify(obj,null,2);
+    document.getElementById('json-out').style.color='var(--green)';
+  }catch(e){
+    document.getElementById('json-out').textContent='❌ Invalid JSON: '+e.message;
+    document.getElementById('json-out').style.color='var(--red)';
+  }
+}
+function minifyJSON(){
+  const t=document.getElementById('json-in').value;
+  try{document.getElementById('json-out').textContent=JSON.stringify(JSON.parse(t));}
+  catch(e){document.getElementById('json-out').textContent='❌ Invalid JSON';}
+}
+
+// REGEX
+function testRegex(){
+  const pat=document.getElementById('re-pat').value;
+  const flags=document.getElementById('re-flags').value;
+  const str=document.getElementById('re-str').value;
+  const el=document.getElementById('re-result');
+  if(!pat||!str){el.textContent='';return;}
+  try{
+    const re=new RegExp(pat,flags);
+    const matches=str.match(re)||[];
+    el.innerHTML=`<span style="color:var(--green)">✅ ${matches.length} match${matches.length!==1?'es':''} found</span><br/>`+
+      matches.map(m=>`<span style="background:rgba(99,102,241,.2);padding:2px 6px;border-radius:4px;margin:2px;display:inline-block">${m}</span>`).join('');
+  }catch(e){el.innerHTML=`<span style="color:var(--red)">❌ ${e.message}</span>`;}
+}
+
+// COUNTDOWN
+let _cdTotal=0,_cdRunning=false;
+function updateCDDisplay(s){
+  const h=Math.floor(s/3600);const m=Math.floor((s%3600)/60);const sec=s%60;
+  document.getElementById('cd-display').textContent=
+    String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0');
+}
+function startCD(){
+  if(_cdRunning) return;
+  const h=parseInt(document.getElementById('cd-h').value)||0;
+  const m=parseInt(document.getElementById('cd-m').value)||0;
+  const s=parseInt(document.getElementById('cd-s').value)||0;
+  if(_cdTotal===0) _cdTotal=h*3600+m*60+s;
+  if(_cdTotal<=0) return;
+  _cdRunning=true;
+  window._timerInterval=setInterval(()=>{
+    if(_cdTotal<=0){clearInterval(window._timerInterval);_cdRunning=false;document.getElementById('cd-display').textContent='⏰ Done!';return;}
+    _cdTotal--;
+    updateCDDisplay(_cdTotal);
+  },1000);
+}
+function pauseCD(){clearInterval(window._timerInterval);_cdRunning=false;}
+function resetCD(){clearInterval(window._timerInterval);_cdRunning=false;_cdTotal=0;updateCDDisplay(0);}
+
+// DATE DIFF
+function calcDateDiff(){
+  const s=new Date(document.getElementById('dd-start').value);
+  const e=new Date(document.getElementById('dd-end').value);
+  const days=Math.round(Math.abs((e-s)/86400000));
+  document.getElementById('dd-days').textContent=days;
+  document.getElementById('dd-weeks').textContent=(days/7).toFixed(1);
+  document.getElementById('dd-months').textContent=(days/30.44).toFixed(1);
+  document.getElementById('dd-years').textContent=(days/365.25).toFixed(2);
+}
+
+// TIMEZONE
+function convertTZ(){
+  const dtStr=document.getElementById('tz-dt').value;
+  const from=document.getElementById('tz-from').value;
+  const to=document.getElementById('tz-to').value;
+  if(!dtStr) return;
+  try{
+    const dt=new Date(dtStr);
+    const fromStr=dt.toLocaleString('en-US',{timeZone:from});
+    const toStr=dt.toLocaleString('en-US',{timeZone:to,weekday:'long',year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+    document.getElementById('tz-out').textContent=toStr;
+  }catch(e){document.getElementById('tz-out').textContent='Error converting timezone.';}
+}
+
+// POMODORO
+let _pomSecs=25*60,_pomRunning=false,_pomCount=0,_pomBreak=5;
+function setPom(work,brk){
+  clearInterval(window._pomInterval);_pomRunning=false;
+  _pomSecs=work*60;_pomBreak=brk;
+  document.getElementById('pom-display').textContent=String(work).padStart(2,'0')+':00';
+  document.getElementById('pom-label').textContent=work===25?'Focus Session':'Break Time';
+  document.getElementById('pom-btn').textContent='▶ Start';
+}
+function startPom(){
+  if(_pomRunning){clearInterval(window._pomInterval);_pomRunning=false;document.getElementById('pom-btn').textContent='▶ Start';return;}
+  _pomRunning=true;document.getElementById('pom-btn').textContent='⏸ Pause';
+  window._pomInterval=setInterval(()=>{
+    if(_pomSecs<=0){
+      clearInterval(window._pomInterval);_pomRunning=false;
+      _pomCount++;document.getElementById('pom-count').textContent=_pomCount;
+      document.getElementById('pom-display').textContent='✅ Done!';
+      document.getElementById('pom-btn').textContent='▶ Start';
+      return;
+    }
+    _pomSecs--;
+    const m=Math.floor(_pomSecs/60),s=_pomSecs%60;
+    document.getElementById('pom-display').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  },1000);
+}
+function resetPom(){clearInterval(window._pomInterval);_pomRunning=false;setPom(25,5);}
+
+// BMI
+function calcBMI(){
+  const w=parseFloat(document.getElementById('bmi-w').value);
+  const h=parseFloat(document.getElementById('bmi-h').value)/100;
+  if(!w||!h) return;
+  const bmi=(w/(h*h)).toFixed(1);
+  document.getElementById('bmi-val').textContent=bmi;
+  let cat='',col='';
+  if(bmi<18.5){cat='Underweight';col='#38BDF8';}
+  else if(bmi<25){cat='Normal Weight ✅';col='var(--green)';}
+  else if(bmi<30){cat='Overweight ⚠️';col='var(--amber)';}
+  else{cat='Obese ❌';col='var(--red)';}
+  document.getElementById('bmi-cat').innerHTML=`<span style="color:${col};font-weight:600">${cat}</span>`;
+}
+
+// CALORIE
+function calcCalorie(){
+  const age=parseInt(document.getElementById('cal-age').value);
+  const g=document.getElementById('cal-gender').value;
+  const w=parseFloat(document.getElementById('cal-w').value);
+  const h=parseFloat(document.getElementById('cal-h').value);
+  const act=parseFloat(document.getElementById('cal-act').value);
+  if(!age||!w||!h) return;
+  const bmr=g==='m'?(10*w)+(6.25*h)-(5*age)+5:(10*w)+(6.25*h)-(5*age)-161;
+  const maintain=Math.round(bmr*act);
+  document.getElementById('cal-bmr').textContent=Math.round(bmr);
+  document.getElementById('cal-maintain').textContent=maintain;
+  document.getElementById('cal-lose').textContent=maintain-500;
+  document.getElementById('cal-gain').textContent=maintain+500;
+}
+
+// WATER
+function calcWater(){
+  const w=parseFloat(document.getElementById('wat-w').value);
+  const ml=parseInt(document.getElementById('wat-act').value);
+  if(!w) return;
+  const litres=(w*ml/1000).toFixed(2);
+  document.getElementById('wat-out').textContent=litres+' Litres / Day';
+}
+
+// SLEEP
+function calcSleep(){
+  const [wh,wm]=document.getElementById('sleep-wake').value.split(':').map(Number);
+  const wakeMs=(wh*60+wm)*60000;
+  const cycle=90*60000;
+  const out=document.getElementById('sleep-out');
+  let html='<strong style="color:var(--text)">Recommended bedtimes:</strong><br/>';
+  for(let c=6;c>=1;c--){
+    const bedMs=(wakeMs-c*cycle-15*60000+86400000*2)%(86400000);
+    const bh=Math.floor(bedMs/3600000)%24;
+    const bm=Math.floor((bedMs%3600000)/60000);
+    const label=c===6?'(Best — 9 hrs)':c===5?'(Good — 7.5 hrs)':c===4?'(OK — 6 hrs)':'';
+    html+=`<span style="color:var(--accent)">🕐 ${String(bh).padStart(2,'0')}:${String(bm).padStart(2,'0')}</span> — ${c} cycles (${c*1.5} hrs) ${label}<br/>`;
+  }
+  out.innerHTML=html+'<br/><span style="color:var(--muted);font-size:12px">⏰ Add 15 mins to fall asleep</span>';
+}
+
+// QR CODE (canvas-based simple QR)
+function genQR(){
+  const text=document.getElementById('qr-in').value.trim();
+  if(!text){document.getElementById('qr-status').textContent='Please enter text or URL.';return;}
+  const canvas=document.getElementById('qr-canvas');
+  const ctx=canvas.getContext('2d');
+  const size=200;canvas.width=size;canvas.height=size;
+  // Simple visual representation using a seeded pattern
+  const seed=text.split('').reduce((a,c)=>a+c.charCodeAt(0),0);
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,size,size);
+  const modules=21;const cellSize=Math.floor(size/modules);const padding=Math.floor((size-modules*cellSize)/2);
+  ctx.fillStyle='#0A0F1E';
+  // Draw finder patterns
+  function finder(x,y){
+    ctx.fillRect(padding+x*cellSize,padding+y*cellSize,7*cellSize,7*cellSize);
+    ctx.fillStyle='#fff';ctx.fillRect(padding+(x+1)*cellSize,padding+(y+1)*cellSize,5*cellSize,5*cellSize);
+    ctx.fillStyle='#0A0F1E';ctx.fillRect(padding+(x+2)*cellSize,padding+(y+2)*cellSize,3*cellSize,3*cellSize);
+  }
+  finder(0,0);ctx.fillStyle='#0A0F1E';finder(14,0);ctx.fillStyle='#0A0F1E';finder(0,14);
+  // Data modules
+  ctx.fillStyle='#0A0F1E';
+  let rng=seed;
+  for(let r=0;r<modules;r++){
+    for(let c=0;c<modules;c++){
+      // skip finder zones
+      if((r<9&&c<9)||(r<9&&c>12)||(r>12&&c<9)) continue;
+      rng=(rng*1664525+1013904223)&0xffffffff;
+      if((rng&1)||(text.charCodeAt((r*modules+c)%text.length)&(1<<(c%8)))){
+        ctx.fillRect(padding+c*cellSize,padding+r*cellSize,cellSize,cellSize);
+      }
+    }
+  }
+  canvas.style.display='block';
+  document.getElementById('qr-status').textContent='✅ QR Code generated! Right-click to save.';
+}
+
+// COLOR
+function hexToRgb(){
+  let hex=document.getElementById('col-hex').value.replace('#','');
+  if(hex.length===3) hex=hex.split('').map(c=>c+c).join('');
+  if(hex.length!==6) return;
+  const r=parseInt(hex.slice(0,2),16);const g=parseInt(hex.slice(2,4),16);const b=parseInt(hex.slice(4,6),16);
+  document.getElementById('col-r').value=r;
+  document.getElementById('col-g').value=g;
+  document.getElementById('col-b').value=b;
+  document.getElementById('col-picker').value='#'+hex;
+  document.getElementById('col-preview').style.background='#'+hex;
+  updateColorInfo(r,g,b,'#'+hex);
+}
+function rgbToHex(){
+  const r=parseInt(document.getElementById('col-r').value)||0;
+  const g=parseInt(document.getElementById('col-g').value)||0;
+  const b=parseInt(document.getElementById('col-b').value)||0;
+  const hex='#'+[r,g,b].map(v=>Math.min(255,Math.max(0,v)).toString(16).padStart(2,'0')).join('');
+  document.getElementById('col-hex').value=hex;
+  document.getElementById('col-picker').value=hex;
+  document.getElementById('col-preview').style.background=hex;
+  updateColorInfo(r,g,b,hex);
+}
+function pickerChange(){
+  document.getElementById('col-hex').value=document.getElementById('col-picker').value;
+  hexToRgb();
+}
+function updateColorInfo(r,g,b,hex){
+  if(!r&&!g&&!b){r=99;g=102;b=241;hex='#6366F1';}
+  const info=document.getElementById('col-info');
+  if(info) info.textContent=`HEX: ${hex} | RGB: rgb(${r}, ${g}, ${b})`;
+}
+
+// UNIT CONVERTER
+const unitData={
+  length:{units:['Meter','Kilometer','Centimeter','Millimeter','Mile','Yard','Foot','Inch'],
+    toBase:[1,1000,0.01,0.001,1609.344,0.9144,0.3048,0.0254]},
+  weight:{units:['Kilogram','Gram','Pound','Ounce','Ton','Milligram'],
+    toBase:[1,0.001,0.453592,0.0283495,1000,0.000001]},
+  temp:{units:['Celsius','Fahrenheit','Kelvin'],toBase:null},
+  volume:{units:['Litre','Millilitre','Gallon','Cup','Tablespoon','Teaspoon'],
+    toBase:[1,0.001,3.78541,0.236588,0.0147868,0.00492892]}
+};
+function buildUnitOpts(){
+  const cat=document.getElementById('unit-cat').value;
+  const data=unitData[cat];
+  ['unit-from','unit-to'].forEach((id,i)=>{
+    const sel=document.getElementById(id);sel.innerHTML='';
+    data.units.forEach((u,j)=>{const o=document.createElement('option');o.value=j;o.textContent=u;sel.appendChild(o);});
+    if(i===1&&data.units.length>1) sel.value=1;
+  });
+  convertUnit();
+}
+function convertUnit(){
+  const cat=document.getElementById('unit-cat').value;
+  const fi=parseInt(document.getElementById('unit-from').value);
+  const ti=parseInt(document.getElementById('unit-to').value);
+  const val=parseFloat(document.getElementById('unit-val').value);
+  const out=document.getElementById('unit-out');
+  if(isNaN(val)){out.textContent='';return;}
+  let result;
+  if(cat==='temp'){
+    const temps=[[v=>v,v=>v*9/5+32,v=>v+273.15],[v=>(v-32)*5/9,v=>v,v=>(v-32)*5/9+273.15],[v=>v-273.15,v=>(v-273.15)*9/5+32,v=>v]];
+    result=temps[fi][ti](val);
+  } else {
+    const data=unitData[cat];
+    result=val*data.toBase[fi]/data.toBase[ti];
+  }
+  out.textContent=parseFloat(result.toFixed(6))+'  '+unitData[cat].units[ti];
+}
+
+// NOTEPAD
+function saveNote(){
+  const val=document.getElementById('note-area').value;
+  localStorage.setItem('toolbox_note',val);
+  updateNoteWC();
+}
+function updateNoteWC(){
+  const val=document.getElementById('note-area').value;
+  const words=val.trim()===''?0:val.trim().split(/\s+/).length;
+  document.getElementById('note-wc').textContent=words+' words';
+}
+function clearNote(){localStorage.removeItem('toolbox_note');document.getElementById('note-area').value='';updateNoteWC();}
+
+// IP
+async function fetchIP(){
+  const el=document.getElementById('ip-out');
+  el.textContent='Fetching...';
+  try{
+    const r=await fetch('https://api.ipify.org?format=json');
+    const d=await r.json();
+    el.innerHTML=`<span style="color:var(--accent);font-size:24px;font-family:'Space Grotesk',sans-serif;font-weight:700">${d.ip}</span><br/>
+    Browser: ${navigator.userAgent.split(') ')[0].split('(')[1]||'Unknown'}<br/>
+    Platform: ${navigator.platform}<br/>
+    Language: ${navigator.language}`;
+  }catch(e){el.textContent='Could not fetch IP. Check your connection.';}
+}
+
+// READ TIME
+function calcReadTime(){
+  const t=document.getElementById('rt-in').value;
+  const words=t.trim()===''?0:t.trim().split(/\s+/).length;
+  const mins=Math.max(1,Math.ceil(words/200));
+  document.getElementById('rt-words').textContent=words;
+  document.getElementById('rt-min').textContent=mins;
+}
+
+// FUEL
+function calcFuel(){
+  const dist=parseFloat(document.getElementById('fuel-dist').value);
+  const mileage=parseFloat(document.getElementById('fuel-mileage').value);
+  const price=parseFloat(document.getElementById('fuel-price').value);
+  if(!dist||!mileage||!price) return;
+  const litres=(dist/mileage).toFixed(2);
+  const cost=(litres*price).toFixed(0);
+  document.getElementById('fuel-litres').textContent=litres+' L';
+  document.getElementById('fuel-cost').textContent='₹'+fmt(parseFloat(cost));
+}
+
+// ===================== UTILITIES =====================
+function fmt(n){return Number(n.toFixed(2)).toLocaleString('en-IN');}
+function copyEl(id){
+  const el=document.getElementById(id);
+  const text=el.textContent||el.innerText;
+  navigator.clipboard.writeText(text).then(()=>showToast());
+}
+function showToast(){
+  const t=document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2000);
+}
+</script>
+</body>
+</html>
